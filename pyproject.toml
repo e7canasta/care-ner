@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ner-client"
+version = "0.1.0"
+description = "NER Annotation Client - Fluent API for NER annotation operations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.12.5",
+    "requests>=2.32.5",
+    "python-dotenv>=1.0.0",
+    "flask>=3.1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+mock = [
+    "flask>=3.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["care*"]
+exclude = ["docs*", "examples*", "logs*", "TALKS*", "directivas*"]
