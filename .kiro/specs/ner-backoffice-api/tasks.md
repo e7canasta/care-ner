@@ -43,7 +43,7 @@
     - State management (active/deprecated)
     - _Requirements: 1.2_
 
-- [ ]* 3.2 Write property test for entity class uniqueness
+- [x] 3.2 Write property test for entity class uniqueness
   - **Property 2: Entity class uniqueness validation**
   - **Validates: Requirements 1.2**
 
@@ -73,7 +73,7 @@
     - List all projects
     - _Requirements: 1.1, 7.1, 7.2_
 
-- [ ]* 4.5 Write property test for backup portability
+- [x]* 4.5 Write property test for backup portability
   - **Property 27: Backup portability**
   - **Validates: Requirements 7.2, 7.3**
 
