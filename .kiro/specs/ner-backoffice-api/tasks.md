@@ -337,7 +337,7 @@
   - **Property 30: JSONL line validation**
   - **Validates: Requirements 8.1**
 
-- [ ]* 13.3 Write property test for parse error reporting
+- [x]* 13.3 Write property test for parse error reporting
   - **Property 33: Parse error reporting**
   - **Validates: Requirements 8.5**
 
