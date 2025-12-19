@@ -169,7 +169,7 @@
     - Regeneration from filesystem
     - _Requirements: 5.3, 5.5_
 
-- [ ]* 7.7 Write property test for index regeneration consistency
+- [x] 7.7 Write property test for index regeneration consistency
   - **Property 29: Index regeneration consistency**
   - **Validates: Requirements 7.5**
 
