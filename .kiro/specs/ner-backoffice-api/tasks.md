@@ -131,7 +131,7 @@
   - **Property 10: Draft persistence consistency**
   - **Validates: Requirements 3.3**
 
-- [ ]* 6.7 Write property test for finalization immutability
+- [x] 6.7 Write property test for finalization immutability
   - **Property 11: Finalization creates immutable version**
   - **Validates: Requirements 3.4**
 
