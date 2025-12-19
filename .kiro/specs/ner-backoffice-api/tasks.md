@@ -156,7 +156,7 @@
   - **Property 19: Latest pointer maintenance**
   - **Validates: Requirements 5.2**
 
-- [ ]* 7.4 Write property test for manifest regeneration
+- [x]* 7.4 Write property test for manifest regeneration
   - **Property 20: Manifest regeneration from headers**
   - **Validates: Requirements 5.3**
 
