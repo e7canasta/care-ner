@@ -296,7 +296,7 @@
     - GET /api/v1/projects/{id}/annotations/{source}/{version} (get version)
     - _Requirements: 3.3, 3.4, 4.4, 5.5_
 
-- [ ]* 11.8 Write property test for source listing completeness
+- [x] 11.8 Write property test for source listing completeness
   - **Property 16: Source listing completeness**
   - **Validates: Requirements 4.4**
 
