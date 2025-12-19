@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [-] 1. Setup project structure and core infrastructure
+- [x] 1. Setup project structure and core infrastructure
   - Create Python package structure with bounded context directories
   - Setup FastAPI application with basic configuration
   - Configure pytest, hypothesis, black, and mypy
@@ -11,8 +11,8 @@
   - **Property 1: Project creation generates valid file structure**
   - **Validates: Requirements 1.1**
 
-- [ ] 2. Implement Generic Subdomain - Storage Context
-  - [ ] 2.1 Implement JSONLStorage service for JSONL operations
+- [x] 2. Implement Generic Subdomain - Storage Context
+  - [x] 2.1 Implement JSONLStorage service for JSONL operations
     - Write JSONL with metadata header (atomic writes)
     - Read JSONL and extract metadata header
     - Append annotations to existing JSONL files
@@ -26,7 +26,7 @@
   - **Property 32: Metadata header structure validation**
   - **Validates: Requirements 8.4**
 
-- [ ] 2.4 Implement FileSystemAdapter for path operations
+- [x] 2.4 Implement FileSystemAdapter for path operations
     - Relative path resolution
     - Atomic file writes with temp + rename
     - Directory creation and validation
@@ -36,8 +36,8 @@
   - **Property 26: Relative path portability**
   - **Validates: Requirements 7.1**
 
-- [ ] 3. Implement Core Domain - Entity Management Context
-  - [ ] 3.1 Create EntityClass value object with validation
+- [x] 3. Implement Core Domain - Entity Management Context
+  - [x] 3.1 Create EntityClass value object with validation
     - Code uniqueness validation
     - Label and color validation
     - State management (active/deprecated)
@@ -47,13 +47,13 @@
   - **Property 2: Entity class uniqueness validation**
   - **Validates: Requirements 1.2**
 
-- [ ] 3.3 Create EntityClassService domain service
+- [x] 3.3 Create EntityClassService domain service
     - Validate uniqueness across entity class collections
     - State transition validation
     - _Requirements: 1.2, 1.3, 1.4, 1.5_
 
-- [ ] 4. Implement Core Domain - Project Management Context
-  - [ ] 4.1 Create Project aggregate root with state machine
+- [x] 4. Implement Core Domain - Project Management Context
+  - [x] 4.1 Create Project aggregate root with state machine
     - Project states: draft, active, archived
     - State transition logic with validation
     - Entity class management based on state
@@ -67,7 +67,7 @@
   - **Property 4: State transition restrictions**
   - **Validates: Requirements 1.4**
 
-- [ ] 4.4 Create ProjectRepository interface and FileSystem implementation
+- [x] 4.4 Create ProjectRepository interface and FileSystem implementation
     - Save project to project.json
     - Load project from filesystem
     - List all projects
@@ -77,8 +77,8 @@
   - **Property 27: Backup portability**
   - **Validates: Requirements 7.2, 7.3**
 
-- [ ] 5. Implement Supporting Subdomain - Dataset Context
-  - [ ] 5.1 Create Dataset entity with append-only behavior
+- [x] 5. Implement Supporting Subdomain - Dataset Context
+  - [x] 5.1 Create Dataset entity with append-only behavior
     - Sentence storage (1 per line, UTF-8)
     - Append-only operations
     - State management (mutable/frozen)
@@ -97,13 +97,13 @@
   - **Property 7: Line indexing consistency**
   - **Validates: Requirements 2.5**
 
-- [ ] 5.5 Create DatasetRepository interface and implementation
+- [x] 5.5 Create DatasetRepository interface and implementation
     - Save dataset to sentences.txt
     - Load dataset from filesystem
     - _Requirements: 2.1, 7.1_
 
-- [ ] 6. Implement Core Domain - Annotation Context
-  - [ ] 6.1 Create Annotation value object with entity validation
+- [x] 6. Implement Core Domain - Annotation Context
+  - [x] 6.1 Create Annotation value object with entity validation
     - Entity tuple (start, end, label)
     - Offset validation against text
     - Label validation against project schema
@@ -117,7 +117,7 @@
   - **Property 12: Entity label validation against project schema**
   - **Validates: Requirements 3.5**
 
-- [ ] 6.4 Create AnnotationVersion aggregate with state machine
+- [x] 6.4 Create AnnotationVersion aggregate with state machine
     - Draft and finalized states
     - Add/update annotations in draft mode
     - Finalization logic (draft → immutable version)
@@ -135,14 +135,14 @@
   - **Property 11: Finalization creates immutable version**
   - **Validates: Requirements 3.4**
 
-- [ ] 6.8 Create AnnotationRepository interface and implementation
+- [x] 6.8 Create AnnotationRepository interface and implementation
     - Save draft annotations to JSONL
     - Finalize version (create immutable, remove draft)
     - Load annotations by source and version
     - _Requirements: 3.1, 3.3, 3.4_
 
-- [ ] 7. Implement Supporting Subdomain - Versioning Context
-  - [ ] 7.1 Create VersioningService for version management
+- [x] 7. Implement Supporting Subdomain - Versioning Context
+  - [x] 7.1 Create VersioningService for version management
     - Generate next version number
     - Update "latest" symlink
     - Regenerate manifest from JSONL headers
@@ -164,7 +164,7 @@
   - **Property 17: Symlink resolution consistency**
   - **Validates: Requirements 4.5, 5.4**
 
-- [ ] 7.6 Create Manifest value object
+- [x] 7.6 Create Manifest value object
     - Source metadata structure
     - Regeneration from filesystem
     - _Requirements: 5.3, 5.5_
@@ -173,8 +173,8 @@
   - **Property 29: Index regeneration consistency**
   - **Validates: Requirements 7.5**
 
-- [ ] 8. Implement Supporting Subdomain - Import Context
-  - [ ] 8.1 Create ImportService for ML annotation import
+- [x] 8. Implement Supporting Subdomain - Import Context
+  - [x] 8.1 Create ImportService for ML annotation import
     - Validate JSONL format
     - Create source directory structure
     - Store model metadata in header
@@ -192,13 +192,13 @@
   - **Property 15: Import format validation**
   - **Validates: Requirements 4.3**
 
-- [ ] 8.2 Create ImportUseCase application service
+- [x] 8.5 Create ImportUseCase application service
     - Orchestrate import workflow
     - Validate against project schema
     - _Requirements: 4.1, 4.2, 4.3_
 
-- [ ] 9. Implement Supporting Subdomain - Export Context
-  - [ ] 9.1 Create SpacyFormat value object
+- [x] 9. Implement Supporting Subdomain - Export Context
+  - [x] 9.1 Create SpacyFormat value object
     - SpaCy JSON structure
     - Serialization with pretty printer
     - Deserialization for round-trip testing
@@ -212,7 +212,7 @@
   - **Property 31: Pretty printer formatting**
   - **Validates: Requirements 8.2**
 
-- [ ] 9.4 Create ExportService domain service
+- [x] 9.4 Create ExportService domain service
     - Export to SpaCy format
     - Sparse export with index preservation
     - Version-specific filtering
@@ -231,34 +231,34 @@
   - **Property 24: Export metadata inclusion**
   - **Validates: Requirements 6.4**
 
-- [ ] 10. Implement Application Layer Use Cases
-  - [ ] 10.1 Create CreateProjectUseCase
+- [x] 10. Implement Application Layer Use Cases
+  - [x] 10.1 Create CreateProjectUseCase
     - Validate input
     - Create project aggregate
     - Persist to filesystem
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 10.2 Create AddAnnotationUseCase
+  - [x] 10.2 Create AddAnnotationUseCase
     - Load project and dataset
     - Validate entity offsets and labels
     - Save to draft JSONL
     - _Requirements: 3.2, 3.3, 3.5_
 
-  - [ ] 10.3 Create FinalizeVersionUseCase
+  - [x] 10.3 Create FinalizeVersionUseCase
     - Load draft version
     - Create immutable version
     - Update latest symlink
     - Remove draft file
     - _Requirements: 3.4, 5.2_
 
-  - [ ] 10.4 Create ExportSpacyUseCase
+  - [x] 10.4 Create ExportSpacyUseCase
     - Load project and annotations
     - Generate SpaCy format
     - Return serialized JSON
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
-- [ ] 11. Implement HTTP API Layer with FastAPI
-  - [ ] 11.1 Create project endpoints
+- [x] 11. Implement HTTP API Layer with FastAPI
+  - [x] 11.1 Create project endpoints
     - POST /api/v1/projects (create)
     - GET /api/v1/projects (list)
     - GET /api/v1/projects/{id} (get)
@@ -277,7 +277,7 @@
   - **Property 36: Input validation before processing**
   - **Validates: Requirements 9.3**
 
-  - [ ] 11.5 Create dataset endpoints
+  - [x] 11.5 Create dataset endpoints
     - POST /api/v1/datasets (create)
     - GET /api/v1/datasets/{id} (get)
     - POST /api/v1/datasets/{id}/sentences (append)
@@ -288,7 +288,7 @@
   - **Property 38: Pagination parameter handling**
   - **Validates: Requirements 9.5**
 
-  - [ ] 11.7 Create annotation endpoints
+  - [x] 11.7 Create annotation endpoints
     - GET /api/v1/projects/{id}/annotations/{source}/draft (get draft)
     - POST /api/v1/projects/{id}/annotations/{source}/draft (save)
     - POST /api/v1/projects/{id}/annotations/{source}/finalize (finalize)
@@ -300,24 +300,24 @@
   - **Property 16: Source listing completeness**
   - **Validates: Requirements 4.4**
 
-  - [ ] 11.9 Create import/export endpoints
+  - [x] 11.9 Create import/export endpoints
     - POST /api/v1/projects/{id}/annotations/import (import ML)
     - GET /api/v1/projects/{id}/export/spacy (export SpaCy)
     - _Requirements: 4.1, 4.2, 4.3, 6.1_
 
-  - [ ] 11.10 Implement error handling middleware
+  - [x] 11.10 Implement error handling middleware
     - Map domain exceptions to HTTP status codes
     - Format error responses consistently
     - Log errors appropriately
     - _Requirements: 9.2_
 
-  - [ ] 11.11 Implement request validation with Pydantic
+  - [x] 11.11 Implement request validation with Pydantic
     - Define request/response models
     - Automatic validation at API boundary
     - _Requirements: 9.3_
 
-- [ ] 12. Implement concurrency and atomic operations
-  - [ ] 12.1 Add file locking for write operations
+- [x] 12. Implement concurrency and atomic operations
+  - [x] 12.1 Add file locking for write operations
     - Atomic writes using temp + rename pattern
     - Lock files during critical sections
     - _Requirements: 9.4_
@@ -326,8 +326,8 @@
   - **Property 37: Concurrent operation consistency**
   - **Validates: Requirements 9.4**
 
-- [ ] 13. Add parsing error handling and reporting
-  - [ ] 13.1 Implement detailed parse error reporting
+- [x] 13. Add parsing error handling and reporting
+  - [x] 13.1 Implement detailed parse error reporting
     - Line number tracking
     - Error type classification
     - Helpful error messages
@@ -341,11 +341,11 @@
   - **Property 33: Parse error reporting**
   - **Validates: Requirements 8.5**
 
-- [ ] 14. Checkpoint - Ensure all tests pass
+- [x] 14. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 15. Add self-contained metadata validation
-  - [ ] 15.1 Validate metadata completeness in JSONL headers
+- [x] 15. Add self-contained metadata validation
+  - [x] 15.1 Validate metadata completeness in JSONL headers
     - Required fields validation
     - Type checking
     - _Requirements: 7.4_
@@ -354,5 +354,42 @@
   - **Property 28: Self-contained metadata**
   - **Validates: Requirements 7.4**
 
-- [ ] 16. Final Checkpoint - Ensure all tests pass
+- [x] 16. Final Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 17. Add lazy iteration endpoint for datasets
+  - [x] 17.1 Add GET /datasets/{id}/chunk endpoint for paginated sentences
+    - Return format: [{"index": int, "text": str}, ...]
+    - Support offset and limit query params
+    - Return empty list when offset exceeds dataset size
+    - _Requirements: 10.1, 10.2, 10.3_
+
+- [x] 18. Add multi-format upload endpoint for datasets
+  - [x] 18.1 Add POST /datasets/{id}/upload endpoint
+    - Support Content-Type: text/plain (1 sentence per line, UTF-8)
+    - Support Content-Type: application/json ({"sentences": [...]})
+    - Return: {"lines_added": int, "lines_count": int}
+    - Return 400 on invalid encoding
+    - _Requirements: 11.1, 11.2, 11.3, 11.4_
+
+- [x] 19. Add annotation query and save endpoints for client
+  - [x] 19.1 Add GET /projects/{id}/annotations query endpoint
+    - Support query params: source, sentence_index
+    - Return annotation for specific sentence or 404
+    - _Requirements: 12.1, 12.2_
+
+  - [x] 19.2 Add POST /projects/{id}/annotations save endpoint
+    - Accept: {"source": str, "sentence_index": int, "entities": [...]}
+    - Validate entity offsets against sentence text
+    - Save to draft JSONL
+    - _Requirements: 12.3, 12.4_
+
+- [x] 20. Add route prefix compatibility
+  - [x] 20.1 Register routes with and without /api/v1 prefix
+    - All endpoints available at both paths
+    - Identical behavior regardless of prefix
+    - _Requirements: 13.1, 13.2, 13.3_
+
+- [x] 21. Checkpoint - Verify client compatibility
+  - Run example workflows against server
+  - Ensure all client operations work correctly

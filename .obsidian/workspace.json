@@ -1,0 +1,228 @@
+{
+  "main": {
+    "id": "8162717b167a0b8d",
+    "type": "split",
+    "children": [
+      {
+        "id": "929198ff2edefd54",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c0186146cd4d4978",
+            "type": "leaf",
+            "state": {
+              "type": "video",
+              "state": {
+                "file": "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia.mp4"
+              },
+              "icon": "lucide-file",
+              "title": "El_orden_revela_la_estrategia"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "b8a515ff35412ae7",
+    "type": "split",
+    "children": [
+      {
+        "id": "1ee96b93cbb82dd0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0d439a861557a215",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c372f8195e1869b4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "238549d2c47dc1f0",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 358
+  },
+  "right": {
+    "id": "010cbab8f4405726",
+    "type": "split",
+    "children": [
+      {
+        "id": "332fad5f6cef9c46",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2187d59344045ecb",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia.mp4",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for El_orden_revela_la_estrategia"
+            }
+          },
+          {
+            "id": "fd5b33578c40220b",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia.mp4",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from El_orden_revela_la_estrategia"
+            }
+          },
+          {
+            "id": "293d2cd990e4ecf9",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "9e632df65461d50b",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "c84b836a6c435f4c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia.mp4",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of El_orden_revela_la_estrategia"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "c0186146cd4d4978",
+  "lastOpenFiles": [
+    "ner-backoffice-api/docs/nlm/design/podcats/Plan__Diseño_en_Movimiento.md",
+    "data/projects",
+    "data",
+    "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia.md",
+    "ner-backoffice-api/docs/nlm/design/podcats/Diseño_de_API_sin_base_de_datos_DDD.m4a",
+    "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia.mp4",
+    "ner-backoffice-api/docs/nlm/podcats/API_Backoffice_de_NER.mp4",
+    "ner-backoffice-api/docs/nlm/design/papers/Resumen Conceptual El Orden Revela la Estrategia.md",
+    "ner-backoffice-api/docs/nlm/design/podcats/Plan__Diseño_en_Movimiento.mp4",
+    "ner-backoffice-api/docs/nlm/design/papers/Memorando de Diseño Estrategia de Implementación y Filosofía Arquitectónica.md",
+    "ner-backoffice-api/docs/nlm/design/papers/Mapeo de Casos de Uso a Contextos Delimitados (Bounded Contexts) en la API NER Backoffice.md",
+    "ner-backoffice-api/docs/nlm/design/papers/Informe de Arquitectura Análisis Estratégico del Diseño del Sistema.md",
+    "ner-backoffice-api/docs/nlm/design/papers/Construyendo Software Como Un Edificio Un Plan Estratégico.md",
+    "ner-backoffice-api/docs/nlm/design/papers/Charla Técnica Diseñando el NER Backoffice API con DDD.md",
+    "ner-backoffice-api/docs/nlm/design/Untitled.md",
+    "ner-backoffice-api/docs/nlm/design/papers/Untitled",
+    "ner-backoffice-api/docs/nlm/design/podcats/Construyendo Software Sólido Capa por Capa.png",
+    "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia_de_diseño.md",
+    "ner-backoffice-api/docs/nlm/design/slides/Filosofía_Radical_Ejecución_Disciplinada.pdf",
+    "ner-backoffice-api/docs/nlm/design/podcats/El_orden_revela_la_estrategia_de_diseño.m4a",
+    "ner-backoffice-api/docs/nlm/tasks.md",
+    "ner-backoffice-api/docs/nlm/design.md",
+    "ner-backoffice-api/docs/nlm/design/slides/File-Native_Architecture_Engineering_Simplicity.pdf",
+    "ner-backoffice-api/docs/nlm/design/slides/Arquitectura DDD Organizando la Complejidad.png",
+    "ner-backoffice-api/docs/nlm/design/podcats/API_Backoffice_para_NER.md",
+    "ner-backoffice-api/docs/nlm/design/podcats.md",
+    "ner-backoffice-api/docs/nlm/slides/Arquitectura DDD Organizando la Complejidad 1.png",
+    "ner-backoffice-api/docs/nlm/podcats/NER_sin_base_de_datos_por_diseño.md",
+    "ner-backoffice-api/docs/nlm/design/podcats/Diseño_de_API_sin_base_de_datos_DDD.md",
+    "ner-backoffice-api/docs/nlm/podcats/API_Backoffice_de_NER.md",
+    "ner-backoffice-api/docs/nlm/requirements.md",
+    "ner-backoffice-api/docs/nlm/papers/Untitled.md",
+    "ner-backoffice-api/docs/nlm/papers/Manual de Referencia de la API REST del NER Backoffice.md",
+    "ner-backoffice-api/docs/nlm/papers/Guía de Estudio NER Backoffice API.md",
+    "ner-backoffice-api/docs/nlm/papers/File-Native NER Backoffice API Requirements.md",
+    "ner-backoffice-api/docs/nlm/papers/2 Entendiendo el NER Backoffice API Conceptos Fundamentales.md",
+    "ner-backoffice-api/docs/nlm/papers/1 El Viaje de una Anotación Un Recorrido por el Flujo de Trabajo NER.md",
+    "ner-backoffice-api/docs/nlm/papers/4 Lecciones de Diseño de Software que Aprendimos de un Sistema de Anotación que No Usa Base de Datos.md",
+    "ner-backoffice-api/docs/nlm/slides/NER Backoffice API Gestión de Anotaciones.png",
+    "ner-backoffice-api/docs/nlm/slides/Flujo de Trabajo API NER Backoffice.png"
+  ]
+}

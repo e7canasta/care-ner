@@ -457,6 +457,79 @@ draft → finalized (immutable)
 mutable → frozen
 ```
 
+## API Endpoints
+
+### Client Compatibility Endpoints
+
+Estos endpoints están diseñados para compatibilidad con el cliente Python existente (`care.ner.client`).
+
+#### Dataset Chunk Endpoint
+```
+GET /datasets/{dataset_id}/chunk?offset=0&limit=100
+
+Response: [
+  {"index": 1, "text": "First sentence."},
+  {"index": 2, "text": "Second sentence."},
+  ...
+]
+```
+
+#### Dataset Upload Endpoint
+```
+POST /datasets/{dataset_id}/upload
+Content-Type: text/plain
+
+First sentence.
+Second sentence.
+Third sentence.
+
+Response: {"lines_added": 3, "lines_count": 3}
+```
+
+```
+POST /datasets/{dataset_id}/upload
+Content-Type: application/json
+
+{"sentences": ["First sentence.", "Second sentence."]}
+
+Response: {"lines_added": 2, "lines_count": 2}
+```
+
+#### Annotation Query Endpoint
+```
+GET /projects/{project_id}/annotations?source=manual&sentence_index=1
+
+Response: {
+  "source": "manual",
+  "sentence_index": 1,
+  "entities": [{"start": 0, "end": 4, "label": "PER"}]
+}
+```
+
+#### Annotation Save Endpoint
+```
+POST /projects/{project_id}/annotations
+Content-Type: application/json
+
+{
+  "source": "manual",
+  "sentence_index": 1,
+  "entities": [{"start": 0, "end": 4, "label": "PER"}]
+}
+
+Response: {
+  "source": "manual",
+  "sentence_index": 1,
+  "entities": [{"start": 0, "end": 4, "label": "PER"}]
+}
+```
+
+### Route Prefixes
+
+Todos los endpoints están disponibles en dos rutas:
+- **Versionada**: `/api/v1/...` (recomendada para nuevas integraciones)
+- **Sin prefijo**: `/...` (compatibilidad con cliente Python existente)
+
 ## Correctness Properties
 
 *A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
@@ -624,6 +697,40 @@ mutable → frozen
 **Property 38: Pagination parameter handling**
 *For any* large collection query, offset and limit parameters should be respected and return correct subsets
 **Validates: Requirements 9.5**
+
+### Client Compatibility Properties
+
+**Property 39: Chunk endpoint format consistency**
+*For any* request to /datasets/{id}/chunk, the response should be a list of objects with "index" and "text" fields matching the client's expected format
+**Validates: Requirements 10.1, 10.2**
+
+**Property 40: Chunk pagination bounds**
+*For any* chunk request with offset exceeding dataset size, the response should be an empty list without error
+**Validates: Requirements 10.3**
+
+**Property 41: Multi-format upload text/plain parsing**
+*For any* upload request with Content-Type text/plain, the system should parse one sentence per line (UTF-8)
+**Validates: Requirements 11.1**
+
+**Property 42: Multi-format upload JSON parsing**
+*For any* upload request with Content-Type application/json, the system should extract sentences from the "sentences" field
+**Validates: Requirements 11.2**
+
+**Property 43: Upload response format**
+*For any* successful upload, the response should include lines_added and lines_count fields
+**Validates: Requirements 11.3**
+
+**Property 44: Annotation query by sentence index**
+*For any* GET request to /projects/{id}/annotations with source and sentence_index params, the system should return the specific annotation or 404 if not found
+**Validates: Requirements 12.1, 12.2**
+
+**Property 45: Client annotation save format**
+*For any* POST request to /projects/{id}/annotations with client format body, the system should correctly parse and save the annotation to draft
+**Validates: Requirements 12.3, 12.4**
+
+**Property 46: Route prefix compatibility**
+*For any* endpoint, the system should respond identically whether accessed via /api/v1/* prefix or without prefix
+**Validates: Requirements 13.1, 13.2**
 
 ## Error Handling
 

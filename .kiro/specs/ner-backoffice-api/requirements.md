@@ -15,6 +15,9 @@ El NER Backoffice API es un sistema de almacenamiento y gestión de anotaciones 
 - **Source**: Origen de las anotaciones (manual, spacy-base, consensus, etc.)
 - **JSONL**: Formato JSON Lines donde cada línea es un objeto JSON válido
 - **Manifest**: Registro de metadatos que indexa versiones y fuentes disponibles
+- **Python Client**: Cliente Python (`care.ner.client`) que consume la API con patrón Active Record
+- **Chunk**: Segmento paginado de oraciones para iteración lazy del cliente
+- **Upload**: Operación de carga masiva de oraciones desde archivo o lista
 
 ## Requirements
 
@@ -125,3 +128,45 @@ El NER Backoffice API es un sistema de almacenamiento y gestión de anotaciones 
 3. WHEN se validan parámetros de entrada THEN el NER_API SHALL rechazar requests con datos inválidos antes del procesamiento
 4. WHEN se manejan requests concurrentes THEN el NER_API SHALL mantener consistencia de datos usando operaciones atómicas de escritura
 5. WHEN se consultan colecciones grandes THEN el NER_API SHALL soportar paginación con offset y limit para datasets y anotaciones
+
+### Requirement 10
+
+**User Story:** Como usuario del cliente Python, quiero iterar sobre oraciones de un dataset de forma lazy y paginada, para poder procesar corpus grandes sin cargar todo en memoria.
+
+#### Acceptance Criteria
+
+1. WHEN el cliente solicita un chunk de oraciones THEN el NER_API SHALL retornar una lista con formato [{"index": int, "text": str}, ...]
+2. WHEN se especifican parámetros offset y limit THEN el NER_API SHALL retornar el segmento correspondiente del dataset
+3. WHEN el offset excede el número de oraciones THEN el NER_API SHALL retornar una lista vacía
+
+### Requirement 11
+
+**User Story:** Como usuario del cliente Python, quiero cargar oraciones desde archivos de texto o JSON, para poder poblar datasets de forma eficiente sin escribir código de parsing.
+
+#### Acceptance Criteria
+
+1. WHEN se envía contenido con Content-Type text/plain THEN el NER_API SHALL parsear una oración por línea (UTF-8)
+2. WHEN se envía contenido con Content-Type application/json THEN el NER_API SHALL extraer oraciones del campo "sentences" del JSON
+3. WHEN la carga es exitosa THEN el NER_API SHALL retornar {"lines_added": int, "lines_count": int}
+4. WHEN el contenido tiene encoding inválido THEN el NER_API SHALL retornar error 400 con mensaje descriptivo
+
+### Requirement 12
+
+**User Story:** Como usuario del cliente Python, quiero consultar y guardar anotaciones por índice de oración, para poder trabajar con el patrón Active Record del cliente sin conocer la estructura interna de versiones.
+
+#### Acceptance Criteria
+
+1. WHEN se consulta una anotación con source y sentence_index THEN el NER_API SHALL retornar la anotación del draft correspondiente
+2. WHEN no existe anotación para el índice THEN el NER_API SHALL retornar error 404
+3. WHEN se guarda una anotación con formato {"source", "sentence_index", "entities"} THEN el NER_API SHALL crear o actualizar el draft
+4. WHEN las entidades tienen formato [{"start", "end", "label"}] THEN el NER_API SHALL validar offsets contra el texto de la oración
+
+### Requirement 13
+
+**User Story:** Como integrador de sistemas, quiero que la API responda en rutas con y sin prefijo de versión, para poder usar el servidor con clientes legacy sin modificar sus configuraciones.
+
+#### Acceptance Criteria
+
+1. WHEN se accede a un endpoint con prefijo /api/v1/ THEN el NER_API SHALL procesar la solicitud normalmente
+2. WHEN se accede al mismo endpoint sin prefijo THEN el NER_API SHALL procesar la solicitud de forma idéntica
+3. WHEN se documentan los endpoints THEN el NER_API SHALL indicar ambas rutas disponibles

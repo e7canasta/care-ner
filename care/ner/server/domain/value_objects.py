@@ -285,3 +285,189 @@ class VersionMetadata:
             parameters=data.get("parameters"),
             stats=data.get("stats")
         )
+
+
+# ============================================================
+# SpaCy Format Value Objects
+# ============================================================
+
+@dataclass(frozen=True)
+class SpacyExample:
+    """
+    Single training example in SpaCy format.
+    
+    Represents one annotated sentence with entities.
+    """
+    text: str
+    entities: tuple  # Immutable list of (start, end, label)
+    line: Optional[int] = None  # Original line number for reference
+    
+    def to_dict(self) -> dict:
+        """Serialize to SpaCy-compatible dictionary."""
+        result = {
+            "text": self.text,
+            "entities": [list(e) for e in self.entities]
+        }
+        if self.line is not None:
+            result["_line"] = self.line
+        return result
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> "SpacyExample":
+        """Deserialize from dictionary."""
+        entities = tuple(
+            tuple(e) for e in data.get("entities", [])
+        )
+        return cls(
+            text=data["text"],
+            entities=entities,
+            line=data.get("_line")
+        )
+
+
+import json as _json
+
+@dataclass(frozen=True)
+class SpacyFormat:
+    """
+    SpaCy training data format.
+    
+    Contains examples and metadata for ML training.
+    Supports round-trip serialization (to_json/from_json).
+    """
+    examples: tuple  # Tuple of SpacyExample
+    meta: dict = field(default_factory=dict)
+    
+    @property
+    def example_count(self) -> int:
+        """Get number of examples."""
+        return len(self.examples)
+    
+    @property
+    def entity_count(self) -> int:
+        """Get total number of entities across all examples."""
+        return sum(len(ex.entities) for ex in self.examples)
+    
+    def to_dict(self) -> dict:
+        """Serialize to dictionary."""
+        return {
+            "examples": [ex.to_dict() for ex in self.examples],
+            "meta": dict(self.meta)
+        }
+    
+    def to_json(self, pretty: bool = False) -> str:
+        """Serialize to JSON string."""
+        data = self.to_dict()
+        if pretty:
+            return _json.dumps(data, ensure_ascii=False, indent=2)
+        return _json.dumps(data, ensure_ascii=False)
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> "SpacyFormat":
+        """Deserialize from dictionary."""
+        examples = tuple(
+            SpacyExample.from_dict(ex) 
+            for ex in data.get("examples", [])
+        )
+        return cls(examples=examples, meta=data.get("meta", {}))
+    
+    @classmethod
+    def from_json(cls, json_str: str) -> "SpacyFormat":
+        """Parse from JSON string (round-trip support)."""
+        data = _json.loads(json_str)
+        return cls.from_dict(data)
+    
+    @classmethod
+    def empty(cls) -> "SpacyFormat":
+        """Create an empty SpaCy format."""
+        return cls(examples=(), meta={})
+
+
+# ============================================================
+# Manifest Value Objects
+# ============================================================
+
+@dataclass(frozen=True)
+class SourceMetadata:
+    """Metadata for a single annotation source."""
+    source: str
+    versions: tuple  # Immutable list of version names
+    latest: Optional[str]
+    has_draft: bool
+    
+    def to_dict(self) -> dict:
+        """Serialize to dictionary."""
+        return {
+            "source": self.source,
+            "versions": list(self.versions),
+            "latest": self.latest,
+            "has_draft": self.has_draft,
+        }
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> "SourceMetadata":
+        """Deserialize from dictionary."""
+        return cls(
+            source=data["source"],
+            versions=tuple(data.get("versions", [])),
+            latest=data.get("latest"),
+            has_draft=data.get("has_draft", False),
+        )
+
+
+@dataclass(frozen=True)
+class Manifest:
+    """
+    Version registry for a project's annotation sources.
+    
+    The manifest is a derived artifact that can be regenerated
+    from JSONL headers at any time.
+    """
+    sources: tuple  # Tuple of SourceMetadata
+    updated_at: datetime = field(default_factory=datetime.now)
+    
+    def get_source(self, source_name: str) -> Optional["SourceMetadata"]:
+        """Get metadata for a specific source."""
+        for source in self.sources:
+            if source.source == source_name:
+                return source
+        return None
+    
+    def list_sources(self) -> list[str]:
+        """Get list of all source names."""
+        return [s.source for s in self.sources]
+    
+    def to_dict(self) -> dict:
+        """Serialize to dictionary for JSON storage."""
+        return {
+            "sources": {s.source: s.to_dict() for s in self.sources},
+            "updated_at": self.updated_at.isoformat(),
+        }
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> "Manifest":
+        """Deserialize from dictionary."""
+        sources_data = data.get("sources", {})
+        sources = tuple(
+            SourceMetadata(
+                source=name,
+                versions=tuple(meta.get("versions", [])),
+                latest=meta.get("latest"),
+                has_draft=meta.get("has_draft", False),
+            )
+            for name, meta in sources_data.items()
+        )
+        
+        updated_at = datetime.now()
+        if data.get("updated_at"):
+            try:
+                updated_at = datetime.fromisoformat(data["updated_at"])
+            except (ValueError, TypeError):
+                pass
+        
+        return cls(sources=sources, updated_at=updated_at)
+    
+    @classmethod
+    def empty(cls) -> "Manifest":
+        """Create an empty manifest."""
+        return cls(sources=())
