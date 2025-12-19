@@ -350,7 +350,7 @@
     - Type checking
     - _Requirements: 7.4_
 
-- [ ]* 15.2 Write property test for self-contained metadata
+- [x] 15.2 Write property test for self-contained metadata
   - **Property 28: Self-contained metadata**
   - **Validates: Requirements 7.4**
 
