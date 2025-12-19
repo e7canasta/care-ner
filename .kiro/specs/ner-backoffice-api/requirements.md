@@ -137,7 +137,7 @@ El NER Backoffice API es un sistema de almacenamiento y gestión de anotaciones 
 
 1. WHEN el cliente solicita un chunk de oraciones THEN el NER_API SHALL retornar una lista con formato [{"index": int, "text": str}, ...]
 2. WHEN se especifican parámetros offset y limit THEN el NER_API SHALL retornar el segmento correspondiente del dataset
-3. WHEN el offset excede el número de oraciones THEN el NER_API SHALL retornar una lista vacía
+3. WHEN el offset excede el número de oraciones THEN el NER_API SHALL retornar una lista vacía sin error
 
 ### Requirement 11
 
@@ -156,10 +156,10 @@ El NER Backoffice API es un sistema de almacenamiento y gestión de anotaciones 
 
 #### Acceptance Criteria
 
-1. WHEN se consulta una anotación con source y sentence_index THEN el NER_API SHALL retornar la anotación del draft correspondiente
-2. WHEN no existe anotación para el índice THEN el NER_API SHALL retornar error 404
-3. WHEN se guarda una anotación con formato {"source", "sentence_index", "entities"} THEN el NER_API SHALL crear o actualizar el draft
-4. WHEN las entidades tienen formato [{"start", "end", "label"}] THEN el NER_API SHALL validar offsets contra el texto de la oración
+1. WHEN se consulta una anotación con source y sentence_index THEN el NER_API SHALL retornar la anotación del draft correspondiente con sus entidades
+2. WHEN no existe anotación para el índice solicitado THEN el NER_API SHALL retornar error 404 con mensaje descriptivo
+3. WHEN se guarda una anotación con formato {"source", "sentence_index", "entities"} THEN el NER_API SHALL crear o actualizar el registro en el draft correspondiente
+4. WHEN las entidades tienen formato [{"start", "end", "label"}] THEN el NER_API SHALL validar que los offsets sean válidos contra el texto de la oración
 
 ### Requirement 13
 
@@ -167,6 +167,6 @@ El NER Backoffice API es un sistema de almacenamiento y gestión de anotaciones 
 
 #### Acceptance Criteria
 
-1. WHEN se accede a un endpoint con prefijo /api/v1/ THEN el NER_API SHALL procesar la solicitud normalmente
-2. WHEN se accede al mismo endpoint sin prefijo THEN el NER_API SHALL procesar la solicitud de forma idéntica
-3. WHEN se documentan los endpoints THEN el NER_API SHALL indicar ambas rutas disponibles
+1. WHEN se accede a un endpoint con prefijo /api/v1/ THEN el NER_API SHALL procesar la solicitud y retornar la respuesta correspondiente
+2. WHEN se accede al mismo endpoint sin prefijo THEN el NER_API SHALL procesar la solicitud de forma idéntica al endpoint versionado
+3. WHEN se documentan los endpoints THEN el NER_API SHALL indicar ambas rutas disponibles en la documentación OpenAPI
