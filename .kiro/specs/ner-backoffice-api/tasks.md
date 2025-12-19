@@ -269,7 +269,7 @@
   - **Property 34: HTTP response format consistency**
   - **Validates: Requirements 9.1**
 
-- [ ]* 11.3 Write property test for error response completeness
+- [x]* 11.3 Write property test for error response completeness
   - **Property 35: Error response completeness**
   - **Validates: Requirements 9.2**
 
