@@ -93,7 +93,7 @@
   - **Property 6: Dataset state permissions**
   - **Validates: Requirements 2.3, 2.4**
 
-- [ ]* 5.4 Write property test for line indexing consistency
+- [x]* 5.4 Write property test for line indexing consistency
   - **Property 7: Line indexing consistency**
   - **Validates: Requirements 2.5**
 
