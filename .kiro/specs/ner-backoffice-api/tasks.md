@@ -188,7 +188,7 @@
   - **Property 14: Model metadata preservation**
   - **Validates: Requirements 4.2**
 
-- [ ]* 8.4 Write property test for import format validation
+- [x] 8.4 Write property test for import format validation
   - **Property 15: Import format validation**
   - **Validates: Requirements 4.3**
 
