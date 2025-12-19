@@ -284,7 +284,7 @@
     - PATCH /api/v1/datasets/{id} (freeze)
     - _Requirements: 2.1, 2.2, 2.4, 9.5_
 
-- [ ]* 11.6 Write property test for pagination handling
+- [x] 11.6 Write property test for pagination handling
   - **Property 38: Pagination parameter handling**
   - **Validates: Requirements 9.5**
 
