@@ -208,7 +208,7 @@
   - **Property 21: SpaCy format compatibility**
   - **Validates: Requirements 6.1**
 
-- [ ]* 9.3 Write property test for pretty printer formatting
+- [-] 9.3 Write property test for pretty printer formatting
   - **Property 31: Pretty printer formatting**
   - **Validates: Requirements 8.2**
 
