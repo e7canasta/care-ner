@@ -123,11 +123,11 @@
     - Finalization logic (draft → immutable version)
     - _Requirements: 3.1, 3.3, 3.4_
 
-- [ ]* 6.5 Write property test for JSONL format with metadata
+- [x] 6.5 Write property test for JSONL format with metadata
   - **Property 8: JSONL format with metadata header**
   - **Validates: Requirements 3.1**
 
-- [ ]* 6.6 Write property test for draft persistence consistency
+- [x] 6.6 Write property test for draft persistence consistency
   - **Property 10: Draft persistence consistency**
   - **Validates: Requirements 3.3**
 
