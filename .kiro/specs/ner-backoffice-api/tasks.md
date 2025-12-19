@@ -333,7 +333,7 @@
     - Helpful error messages
     - _Requirements: 8.5_
 
-- [ ]* 13.2 Write property test for JSONL line validation
+- [x] 13.2 Write property test for JSONL line validation
   - **Property 30: JSONL line validation**
   - **Validates: Requirements 8.1**
 
