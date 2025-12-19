@@ -89,7 +89,7 @@
   - **Property 5: Dataset append-only behavior**
   - **Validates: Requirements 2.2**
 
-- [ ]* 5.3 Write property test for dataset state permissions
+- [x]* 5.3 Write property test for dataset state permissions
   - **Property 6: Dataset state permissions**
   - **Validates: Requirements 2.3, 2.4**
 
