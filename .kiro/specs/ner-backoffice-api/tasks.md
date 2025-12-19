@@ -59,11 +59,11 @@
     - Entity class management based on state
     - _Requirements: 1.1, 1.3, 1.4, 1.5_
 
-- [ ]* 4.2 Write property test for state-based entity operations
+- [x] 4.2 Write property test for state-based entity operations
   - **Property 3: State-based entity class operations**
   - **Validates: Requirements 1.3, 1.5**
 
-- [ ]* 4.3 Write property test for state transition restrictions
+- [x]* 4.3 Write property test for state transition restrictions
   - **Property 4: State transition restrictions**
   - **Validates: Requirements 1.4**
 
