@@ -184,7 +184,7 @@
   - **Property 13: ML import creates proper source structure**
   - **Validates: Requirements 4.1**
 
-- [ ]* 8.3 Write property test for model metadata preservation
+- [x]* 8.3 Write property test for model metadata preservation
   - **Property 14: Model metadata preservation**
   - **Validates: Requirements 4.2**
 

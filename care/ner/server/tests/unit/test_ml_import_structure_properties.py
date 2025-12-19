@@ -1,12 +1,14 @@
 """
-Property-based tests for ML import structure creation.
+Property-based tests for ML import functionality.
 
-Feature: ner-backoffice-api, Property 13: ML import creates proper source structure
+Feature: ner-backoffice-api
+
+Properties tested:
+- Property 13: ML import creates proper source structure (Validates: Requirements 4.1)
+- Property 14: Model metadata preservation (Validates: Requirements 4.2)
 
 Tests that ML annotation imports create the proper directory structure
-with source directories, version files, and metadata.
-
-Validates: Requirements 4.1
+with source directories, version files, and metadata preservation.
 """
 
 import pytest
@@ -200,6 +202,67 @@ def valid_ml_import_data(draw):
     }
 
 
+@st.composite
+def valid_ml_import_with_model_metadata(draw):
+    """Generate valid ML import data with model metadata (always present)."""
+    # Use a single fixed entity class for simplicity
+    entity_classes = [{"code": "PER", "label": "Person", "color": "#FF5733"}]
+    entity_codes = ["PER"]
+    
+    # Generate source name (simplified)
+    source = draw(st.sampled_from(["spacy-base", "bert-ner", "custom-model", "ml-v1"]))
+    
+    # Generate model metadata (always present for this test)
+    model_name = draw(st.sampled_from(["spacy", "bert", "roberta", "custom-ner"]))
+    model_version = draw(st.sampled_from(["1.0.0", "2.1.0", "v1.0", "v2.3.1"]))
+    
+    # Generate optional parameters dict
+    parameters = draw(st.one_of(
+        st.none(),
+        st.just({"learning_rate": 0.001, "batch_size": 32, "epochs": 10}),
+        st.just({"threshold": 0.5}),
+        st.just({"dropout": 0.1, "hidden_size": 256}),
+    ))
+    
+    # Generate 1-2 simple annotation records
+    num_records = draw(st.integers(min_value=1, max_value=2))
+    records = []
+    
+    for i in range(num_records):
+        line = i + 1
+        text = f"Sample text number {i + 1} for testing."
+        entities = [[0, 6, "PER"]] if draw(st.booleans()) else []
+        records.append({"line": line, "text": text, "entities": entities})
+    
+    # Build JSONL content with all model metadata
+    metadata = {
+        "source": source,
+        "version": "v1",
+        "created_at": datetime.now().isoformat(),
+        "state": "finalized",
+        "model_name": model_name,
+        "model_version": model_version,
+    }
+    if parameters:
+        metadata["parameters"] = parameters
+    
+    lines = [json.dumps({"_meta": metadata})]
+    for record in records:
+        lines.append(json.dumps(record))
+    
+    jsonl_content = "\n".join(lines)
+    
+    return {
+        "entity_classes": entity_classes,
+        "source": source,
+        "jsonl_content": jsonl_content,
+        "expected_records": records,
+        "model_name": model_name,
+        "model_version": model_version,
+        "parameters": parameters,
+    }
+
+
 # ============================================================
 # Property Tests
 # ============================================================
@@ -308,3 +371,74 @@ class TestMLImportStructureProperties:
                 assert isinstance(record["text"], str), "Text should be string"
                 assert isinstance(record["entities"], list), "Entities should be list"
 
+
+    @settings(max_examples=100)
+    @given(import_data=valid_ml_import_with_model_metadata())
+    def test_property_14_model_metadata_preservation(
+        self,
+        import_data: dict,
+    ):
+        """
+        Property 14: Model metadata preservation
+        
+        For any ML import with model parameters, all configuration should 
+        be stored in the JSONL metadata header.
+        
+        Validates: Requirements 4.2
+        """
+        with tempfile.TemporaryDirectory() as tmpdir:
+            temp_storage_path = Path(tmpdir)
+            
+            # Setup infrastructure
+            fs = FileSystemAdapter(temp_storage_path)
+            jsonl = JSONLStorage(base_path=temp_storage_path)
+            project_repo = FileSystemProjectRepository(fs)
+            dataset_repo = FileSystemDatasetRepository(fs)
+            annotation_repo = FileSystemAnnotationRepository(fs, jsonl)
+            
+            # Create project first
+            create_project_use_case = CreateProjectUseCase(project_repo, dataset_repo)
+            project = create_project_use_case.execute(CreateProjectCommand(
+                name="Test Project",
+                entity_classes=import_data["entity_classes"],
+            ))
+            
+            # Execute ML import
+            import_use_case = ImportAnnotationsUseCase(
+                project_repo=project_repo,
+                annotation_repo=annotation_repo,
+            )
+            
+            result = import_use_case.execute(ImportAnnotationsCommand(
+                project_id=str(project.id),
+                source=import_data["source"],
+                content=import_data["jsonl_content"],
+                validate_schema=False,
+            ))
+            
+            # Read the version file to verify metadata preservation
+            project_dir = temp_storage_path / "projects" / str(project.id)
+            source_dir = project_dir / "annotations" / import_data["source"]
+            version_file = source_dir / f"{result.version}.jsonl"
+            
+            with open(version_file, 'r', encoding='utf-8') as f:
+                first_line = f.readline()
+            
+            header = json.loads(first_line)
+            meta = header["_meta"]
+            
+            # Assert: Model name is preserved
+            assert "model_name" in meta, "Metadata should contain model_name"
+            assert meta["model_name"] == import_data["model_name"], \
+                f"Model name should be preserved. Expected {import_data['model_name']}, got {meta.get('model_name')}"
+            
+            # Assert: Model version is preserved
+            assert "model_version" in meta, "Metadata should contain model_version"
+            assert meta["model_version"] == import_data["model_version"], \
+                f"Model version should be preserved. Expected {import_data['model_version']}, got {meta.get('model_version')}"
+            
+            # Assert: Parameters are preserved if provided
+            if import_data["parameters"]:
+                assert "parameters" in meta, "Metadata should contain parameters when provided"
+                assert meta["parameters"] == import_data["parameters"], \
+                    f"Parameters should be preserved. Expected {import_data['parameters']}, got {meta.get('parameters')}"
