@@ -22,7 +22,7 @@
   - **Property 25: Serialization round-trip consistency**
   - **Validates: Requirements 6.5, 8.3**
 
-- [ ]* 2.3 Write property test for metadata header validation
+- [x] 2.3 Write property test for metadata header validation
   - **Property 32: Metadata header structure validation**
   - **Validates: Requirements 8.4**
 

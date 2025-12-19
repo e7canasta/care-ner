@@ -156,7 +156,7 @@ class JSONLStorage:
                     
                     # First line should be metadata header
                     if line_num == 1:
-                        if "_meta" in data:
+                        if isinstance(data, dict) and "_meta" in data:
                             metadata = data["_meta"]
                         else:
                             raise ParseError(
@@ -307,7 +307,7 @@ class JSONLStorage:
                         error_type="json_decode"
                     )
                 
-                if "_meta" not in data:
+                if not isinstance(data, dict) or "_meta" not in data:
                     raise ParseError(
                         "First line must contain _meta header",
                         line_number=1,
