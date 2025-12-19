@@ -204,7 +204,7 @@
     - Deserialization for round-trip testing
     - _Requirements: 6.1, 6.5_
 
-- [ ]* 9.2 Write property test for SpaCy format compatibility
+- [x] 9.2 Write property test for SpaCy format compatibility
   - **Property 21: SpaCy format compatibility**
   - **Validates: Requirements 6.1**
 
