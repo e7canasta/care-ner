@@ -18,7 +18,7 @@
     - Append annotations to existing JSONL files
     - _Requirements: 3.1, 7.4, 8.1_
 
-- [ ]* 2.2 Write property test for JSONL serialization round-trip
+- [x] 2.2 Write property test for JSONL serialization round-trip
   - **Property 25: Serialization round-trip consistency**
   - **Validates: Requirements 6.5, 8.3**
 
