@@ -148,7 +148,7 @@
     - Regenerate manifest from JSONL headers
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-- [ ]* 7.2 Write property test for version metadata completeness
+- [x] 7.2 Write property test for version metadata completeness
   - **Property 18: Version metadata completeness**
   - **Validates: Requirements 5.1**
 
