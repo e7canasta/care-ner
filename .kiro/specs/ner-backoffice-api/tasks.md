@@ -32,7 +32,7 @@
     - Directory creation and validation
     - _Requirements: 7.1, 7.2_
 
-- [ ]* 2.5 Write property test for relative path portability
+- [x] 2.5 Write property test for relative path portability
   - **Property 26: Relative path portability**
   - **Validates: Requirements 7.1**
 
