@@ -113,7 +113,7 @@
   - **Property 9: Entity offset validation**
   - **Validates: Requirements 3.2**
 
-- [-]* 6.3 Write property test for entity label validation
+- [x]* 6.3 Write property test for entity label validation
   - **Property 12: Entity label validation against project schema**
   - **Validates: Requirements 3.5**
 
