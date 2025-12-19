@@ -180,7 +180,7 @@
     - Store model metadata in header
     - _Requirements: 4.1, 4.2, 4.3_
 
-- [ ]* 8.2 Write property test for ML import structure creation
+- [x] 8.2 Write property test for ML import structure creation
   - **Property 13: ML import creates proper source structure**
   - **Validates: Requirements 4.1**
 
