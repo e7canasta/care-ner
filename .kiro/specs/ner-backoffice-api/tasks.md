@@ -273,7 +273,7 @@
   - **Property 35: Error response completeness**
   - **Validates: Requirements 9.2**
 
-- [ ]* 11.4 Write property test for input validation
+- [x]* 11.4 Write property test for input validation
   - **Property 36: Input validation before processing**
   - **Validates: Requirements 9.3**
 
