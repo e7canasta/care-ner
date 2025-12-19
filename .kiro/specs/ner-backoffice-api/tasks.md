@@ -160,7 +160,7 @@
   - **Property 20: Manifest regeneration from headers**
   - **Validates: Requirements 5.3**
 
-- [ ]* 7.5 Write property test for symlink resolution
+- [x]* 7.5 Write property test for symlink resolution
   - **Property 17: Symlink resolution consistency**
   - **Validates: Requirements 4.5, 5.4**
 
